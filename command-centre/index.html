@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/shared/nav.css">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -32,48 +33,82 @@ a:hover{color:#163398}
 @keyframes pop{0%{transform:scale(.94);opacity:0}60%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}
 @keyframes sweep{from{background-position:0 0}to{background-position:220px 0}}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes scanLaser{
+  0%{top:0%;opacity:0.85;}
+  50%{top:95%;opacity:1;box-shadow:0 0 16px rgba(31,68,214,0.8);}
+  100%{top:0%;opacity:0.85;}
+}
+@keyframes scrollTicker{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-50%);}
+}
+@keyframes agentBlink{
+  0%, 100%{opacity:1;transform:scale(1);}
+  50%{opacity:0.4;transform:scale(0.92);}
+}
+@keyframes selectCelebration{
+  0%{box-shadow:0 0 0 rgba(14,159,110,0);border-color:#0E9F6E;}
+  50%{box-shadow:0 0 24px rgba(14,159,110,0.45);border-color:#0E9F6E;transform:scale(1.015);}
+  100%{box-shadow:0 0 10px rgba(14,159,110,0.2);border-color:#0E9F6E;transform:scale(1);}
+}
 </style>
 </helmet>
 <div style="min-width:1380px;min-height:100vh;background:#F5F7FB;display:flex;flex-direction:column">
 
-  <header style="height:62px;flex:0 0 62px;background:#FFFFFF;border-bottom:1px solid #E3E8F2;display:flex;align-items:center;gap:22px;padding:0 22px">
-    <div style="display:flex;align-items:center;gap:11px">
-      <div style="width:30px;height:30px;border-radius:9px;background:#1F44D6;display:flex;align-items:center;justify-content:center;color:#fff;font:800 14px/1 'Plus Jakarta Sans'">N</div>
-      <div>
-        <div style="font:800 15px/1.1 'Plus Jakarta Sans';letter-spacing:-.01em">NEXT</div>
-        <div style="font:500 10px/1.2 'Plus Jakarta Sans';color:#5A6884;letter-spacing:.06em;text-transform:uppercase">Decision command centre</div>
+  <header style="height:56px;flex:0 0 56px;background:#FFFFFF;border-bottom:1px solid #E3E8F2;display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:12px">
+    <!-- Left: Navigation & Branding -->
+    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+      <a href="/" style="display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid #DCE3F0;border-radius:7px;background:#F8FAFF;color:#1F44D6;font:700 11px/1 'Plus Jakarta Sans';text-decoration:none;transition:all .18s ease" style-hover="background:#EEF3FF;border-color:#1F44D6">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Home
+      </a>
+      <a href="/war-room/" style="display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid #DCE3F0;border-radius:7px;background:#FFFFFF;color:#5A6884;font:700 11px/1 'Plus Jakarta Sans';text-decoration:none;transition:all .18s ease" style-hover="background:#F8FAFF;color:#0E1B33">
+        War Room →
+      </a>
+      <div style="width:1px;height:20px;background:#E3E8F2"></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="width:26px;height:26px;border-radius:7px;background:#1F44D6;display:flex;align-items:center;justify-content:center;color:#fff;font:800 13px/1 'Plus Jakarta Sans'">N</div>
+        <span style="font:800 14px/1 'Plus Jakarta Sans';letter-spacing:-.01em">NEXT</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;height:26px;padding:0 9px;border:1px solid #DCE7F6;border-radius:6px;background:#F0F5FF">
+        <span style="position:relative;width:6px;height:6px;border-radius:50%;background:#0E9F6E">
+          <span style="position:absolute;inset:0;border-radius:50%;background:#0E9F6E;animation:pulse 2.4s infinite"></span>
+        </span>
+        <span style="font:700 10px/1 'Plus Jakarta Sans';color:#1F44D6">{{ modeLabel }}</span>
       </div>
     </div>
-    <div style="display:flex;align-items:center;gap:9px;height:32px;padding:0 12px;border:1px solid #E3E8F2;border-radius:9px;background:#F8FAFF">
-      <span style="position:relative;width:7px;height:7px;border-radius:50%;background:#0E9F6E">
-        <span style="position:absolute;inset:0;border-radius:50%;background:#0E9F6E;animation:pulse 2.4s infinite"></span>
-      </span>
-      <span style="font:700 11px/1 'Plus Jakarta Sans';color:#0E1B33">{{ modeLabel }}</span>
-      <span style="font:500 11px/1 'Plus Jakarta Sans';color:#5A6884">{{ modeNote }}</span>
-    </div>
-    <div style="flex:1"></div>
-    <div style="display:flex;align-items:center;gap:20px">
-      <div style="text-align:right">
-        <div style="font:600 9px/1 'Plus Jakarta Sans';letter-spacing:.1em;color:#5A6884;text-transform:uppercase">Decisions waiting on you</div>
-        <div style="font:800 15px/1.3 'Plus Jakarta Sans';color:#B8770A">{{ waitingCount }}</div>
+
+    <!-- Right: Concise Live Metrics, Run Action & Profile -->
+    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+      <!-- Concise Metrics Strip -->
+      <div style="display:flex;align-items:center;gap:10px;padding:4px 12px;background:#F8FAFF;border:1px solid #E3E8F2;border-radius:8px">
+        <div style="display:flex;align-items:baseline;gap:5px">
+          <span style="font:600 10px/1 'Plus Jakarta Sans';color:#5A6884">Pending:</span>
+          <span style="font:800 12px/1 'Plus Jakarta Sans';color:#B8770A">{{ waitingCount }}</span>
+        </div>
+        <div style="width:1px;height:14px;background:#DCE3F0"></div>
+        <div style="display:flex;align-items:baseline;gap:5px">
+          <span style="font:600 10px/1 'Plus Jakarta Sans';color:#5A6884">Avg TTA:</span>
+          <span style="font:800 12px/1 'Plus Jakarta Sans';color:#0E9F6E">{{ avgTta }}</span>
+        </div>
+        <div style="width:1px;height:14px;background:#DCE3F0"></div>
+        <div style="display:flex;align-items:baseline;gap:5px">
+          <span style="font:600 10px/1 'Plus Jakarta Sans';color:#5A6884">Live Clock:</span>
+          <span style="font:800 12px/1 'Plus Jakarta Sans';color:{{ liveClockColor }}">{{ liveClock }}</span>
+        </div>
       </div>
-      <div style="width:1px;height:30px;background:#E3E8F2"></div>
-      <div style="text-align:right">
-        <div style="font:600 9px/1 'Plus Jakarta Sans';letter-spacing:.1em;color:#5A6884;text-transform:uppercase">Average time to action</div>
-        <div style="font:800 15px/1.3 'Plus Jakarta Sans';color:#0E9F6E">{{ avgTta }}</div>
-      </div>
-      <div style="width:1px;height:30px;background:#E3E8F2"></div>
-      <div style="text-align:right">
-        <div style="font:600 9px/1 'Plus Jakarta Sans';letter-spacing:.1em;color:#5A6884;text-transform:uppercase">This moment, live</div>
-        <div style="font:800 15px/1.3 'Plus Jakarta Sans';color:{{ liveClockColor }}">{{ liveClock }}</div>
-      </div>
-      <button onClick="{{ onRun }}" style="font:700 11px/1 'Plus Jakarta Sans';color:#FFFFFF;background:#1F44D6;border:0;border-radius:9px;padding:12px 16px;cursor:pointer;transition:all .18s ease" style-hover="background:#163398">{{ runLabel }}</button>
-      <div style="width:1px;height:30px;background:#E3E8F2"></div>
-      <div style="display:flex;align-items:center;gap:10px">
-        <div style="width:32px;height:32px;border-radius:50%;background:{{ role.tint }};color:{{ role.color }};display:flex;align-items:center;justify-content:center;font:800 12px/1 'Plus Jakarta Sans'">{{ role.initials }}</div>
-        <div>
-          <div style="font:700 12px/1.2 'Plus Jakarta Sans'">{{ role.who }}</div>
-          <div style="font:500 10px/1.2 'Plus Jakarta Sans';color:#5A6884">{{ role.name }}</div>
+
+      <button onClick="{{ onRun }}" style="font:700 11px/1 'Plus Jakarta Sans';color:#FFFFFF;background:#1F44D6;border:0;border-radius:7px;padding:8px 14px;cursor:pointer;white-space:nowrap;transition:all .18s ease" style-hover="background:#163398">{{ runLabel }}</button>
+
+      <button onClick="{{ onStartWalkthrough }}" style="display:inline-flex;align-items:center;gap:4px;padding:7px 10px;border:1px solid #DCE3F0;border-radius:7px;background:#FFFFFF;color:#5A6884;font:700 11px/1 'Plus Jakarta Sans';cursor:pointer;white-space:nowrap;transition:all .18s ease" style-hover="background:#F8FAFF;color:#0E1B33" title="Start Guided Tour">
+        <span>💡</span> Tour
+      </button>
+
+      <div onClick="{{ onOpenRoleModal }}" style="display:flex;align-items:center;gap:8px;padding:3px 8px;border-radius:7px;border:1px solid #DCE3F0;background:#FFFFFF;cursor:pointer;transition:all .18s ease" title="Click to switch executive role" style-hover="border-color:#1F44D6;background:#F8FAFF">
+        <div style="width:26px;height:26px;border-radius:50%;background:{{ role.tint }};color:{{ role.color }};display:flex;align-items:center;justify-content:center;font:800 10px/1 'Plus Jakarta Sans'">{{ role.initials }}</div>
+        <div style="font:700 11px/1 'Plus Jakarta Sans';color:#0E1B33;white-space:nowrap">
+          {{ role.who }}
+          <span style="font-size:9px;color:#1F44D6;margin-left:2px">▾</span>
         </div>
       </div>
     </div>
@@ -189,11 +224,12 @@ a:hover{color:#163398}
             </div>
             <div style="font:800 18px/1.3 'Plus Jakarta Sans';color:#0E1B33;margin-bottom:6px">{{ decision.ask }}</div>
             <div style="font:500 12px/1.6 'Plus Jakarta Sans';color:#5A6884;max-width:640px;text-wrap:pretty">{{ decision.note }}</div>
-            <div style="font:500 10px/1.5 'Plus Jakarta Sans';color:#8492AC;margin-top:2px">{{ decision.levelNote }}</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px">
+            <div style="font:500 10px/1.5 'Plus Jakarta Sans';color:#8492AC;margin-top:2px">{{ decision.levelNote }}</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px">
               <sc-for list="{{ decision.bullets }}" as="b" hint-placeholder-count="3">
-                <div style="display: flex; gap: 9px; padding: 10px 12px; background: #FFFFFF; border: 1px solid #E7EDF9; border-radius: 10px; width: 204px; height: 134px">
-                  <span style="width:18px;height:18px;border-radius:6px;background:{{ b.bg }};color:{{ b.color }};display:flex;align-items:center;justify-content:center;font:800 9px/1 'Plus Jakarta Sans';flex:0 0 18px">{{ b.mark }}</span>
-                  <span style="font: 500 11px/1.5 'Plus Jakarta Sans'; color: #31456F; width: 146px; height: 56px">{{ b.text }}</span>
+                <div style="display:flex;gap:8px;align-items:flex-start;padding:10px 12px;background:#FFFFFF;border:1px solid #E7EDF9;border-radius:10px;min-height:50px">
+                  <span style="width:18px;height:18px;border-radius:5px;background:{{ b.bg }};color:{{ b.color }};display:flex;align-items:center;justify-content:center;font:800 9px/1 'Plus Jakarta Sans';flex:0 0 18px;margin-top:1px">{{ b.mark }}</span>
+                  <span style="font:500 11px/1.45 'Plus Jakarta Sans';color:#31456F;flex:1">{{ b.text }}</span>
                 </div>
               </sc-for>
             </div>
@@ -289,6 +325,221 @@ a:hover{color:#163398}
               <div style="margin-top:14px;border:1px solid #E3E8F2;border-radius:12px;padding:15px 16px;background:#FBFCFF">
                 <div style="font:700 11px/1 'Plus Jakarta Sans';letter-spacing:.06em;color:#5A6884;text-transform:uppercase;margin-bottom:8px">If we do nothing</div>
                 <div style="font:500 13px/1.65 'Plus Jakarta Sans';color:#31456F;text-wrap:pretty">{{ m.doNothing }}</div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ tabLive }}" hint-placeholder-val="{{ true }}">
+            <div style="animation:rise .3s ease-out">
+              <!-- AI Scanner HUD Header -->
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:14px 18px;border-radius:12px;background:{{ liveModeBg }};border:1px solid {{ liveModeColor }};box-shadow:0 4px 16px rgba(31,68,214,0.06);flex-wrap:wrap;gap:10px">
+                <div style="display:flex;align-items:center;gap:12px">
+                  <span style="font:700 11px/1 'IBM Plex Mono';letter-spacing:.08em;padding:6px 10px;border-radius:6px;color:#FFFFFF;background:{{ liveModeColor }};display:flex;align-items:center;gap:6px">
+                    <span style="width:6px;height:6px;border-radius:50%;background:#FFFFFF;animation:pulse 1.8s infinite"></span>
+                    {{ liveMode }}
+                  </span>
+                  <div>
+                    <div style="font:700 13px/1.3 'Plus Jakarta Sans';color:#0E1B33">{{ scannerStatusTitle }}</div>
+                    <div style="font:500 11px/1.3 'Plus Jakarta Sans';color:#5A6884">{{ scannerStatusSub }}</div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px">
+                  <div style="text-align:right">
+                    <div style="font:600 9px/1 'IBM Plex Mono';color:#8492AC;text-transform:uppercase">Next Auto-Crawl</div>
+                    <div style="font:700 13px/1.2 'IBM Plex Mono';color:#1F44D6">{{ autoScanCountdown }}</div>
+                  </div>
+                  <button onClick="{{ onScanNow }}" style="font:700 11px/1 'Plus Jakarta Sans';background:#1F44D6;color:#FFFFFF;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .18s ease" style-hover="background:#163398">
+                    <span>⚡ Run AI Scanner</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Multi-Agent Live Mesh Status Bar -->
+              <div style="margin-bottom:16px;border:1px solid #E3E8F2;border-radius:12px;padding:12px 16px;background:#FFFFFF">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+                  <span style="font:700 11px/1 'IBM Plex Mono';color:#5A6884;text-transform:uppercase;letter-spacing:.08em">Autonomous Agent Mesh Processing</span>
+                  <span style="font:600 11px/1 'IBM Plex Mono';color:{{ agentMeshColor }}">{{ agentMeshState }}</span>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px">
+                  <sc-for list="{{ activeAgentChips }}" as="ac">
+                    <div style="border:1px solid {{ ac.bd }};border-radius:8px;padding:8px 10px;background:{{ ac.bg }};display:flex;flex-direction:column;gap:3px;transition:all .2s ease">
+                      <div style="display:flex;align-items:center;justify-content:space-between">
+                        <span style="font:700 10px/1 'Plus Jakarta Sans';color:{{ ac.color }}">{{ ac.name }}</span>
+                        <span style="width:6px;height:6px;border-radius:50%;background:{{ ac.dotColor }};animation:{{ ac.anim }}"></span>
+                      </div>
+                      <span style="font:600 9px/1 'IBM Plex Mono';color:#8492AC">{{ ac.status }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+
+              <!-- Category Filter Tabs Bar -->
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px">
+                <sc-for list="{{ categoryFilterTabs }}" as="ct">
+                  <button onClick="{{ ct.onClick }}" style="display:inline-flex;align-items:center;gap:6px;font:600 11px/1 'Plus Jakarta Sans';padding:6px 12px;border-radius:20px;border:1px solid {{ ct.bd }};background:{{ ct.bg }};color:{{ ct.color }};cursor:pointer;white-space:nowrap;transition:all .15s ease">
+                    <span>{{ ct.icon }}</span>
+                    <span>{{ ct.label }}</span>
+                    <span style="font:700 9px/1 'IBM Plex Mono';padding:2px 6px;border-radius:10px;background:{{ ct.badgeBg }};color:{{ ct.badgeColor }}">{{ ct.count }}</span>
+                  </button>
+                </sc-for>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:16px">
+                <!-- Grounded News Stream with Categorized Sections & Laser Scanner -->
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+                    <div style="font:700 11px/1 'Plus Jakarta Sans';letter-spacing:.06em;color:#5A6884;text-transform:uppercase">Categorized FMCG Grounded Intelligence</div>
+                    <span style="font:600 10px/1 'IBM Plex Mono';color:#8492AC">{{ liveCountLabel }}</span>
+                  </div>
+
+                  <div style="position:relative;max-height:600px;overflow-y:auto;padding-right:6px;display:flex;flex-direction:column;gap:14px;border-radius:10px">
+                    <!-- Scanner Laser Overlay when Active -->
+                    <sc-if value="{{ isScanningActive }}" hint-placeholder-val="{{ false }}">
+                      <div style="position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#1F44D6,#0E9F6E,transparent);box-shadow:0 0 12px #1F44D6;z-index:10;pointer-events:none;animation:scanLaser 2.2s infinite ease-in-out"></div>
+                    </sc-if>
+
+                    <!-- Distinct FMCG Category Groups -->
+                    <sc-for list="{{ categorySections }}" as="cat">
+                      <div style="background:#FFFFFF;border:1px solid #EAEFF8;border-radius:12px;padding:12px 14px;box-shadow:0 1px 4px rgba(14,27,51,0.02)">
+                        <!-- Category Header -->
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #F0F4FA">
+                          <div style="display:flex;align-items:center;gap:7px">
+                            <span style="font-size:15px">{{ cat.icon }}</span>
+                            <div>
+                              <span style="font:700 12px/1.2 'Plus Jakarta Sans';color:#0E1B33;text-transform:uppercase;letter-spacing:.03em">{{ cat.name }}</span>
+                              <span style="font:500 10px/1 'Plus Jakarta Sans';color:#8492AC;margin-left:6px">· {{ cat.brands }}</span>
+                            </div>
+                          </div>
+                          <span style="font:700 10px/1 'IBM Plex Mono';padding:3px 8px;border-radius:6px;background:{{ cat.badgeBg }};color:{{ cat.badgeColor }}">{{ cat.countLabel }}</span>
+                        </div>
+
+                        <!-- Articles in Category -->
+                        <sc-if value="{{ cat.hasArticles }}" hint-placeholder-val="{{ true }}">
+                          <div style="display:flex;flex-direction:column;gap:8px">
+                            <sc-for list="{{ cat.articles }}" as="n">
+                              <div onClick="{{ n.onClick }}" style="position:relative;border:1px solid {{ n.bd }};border-radius:10px;padding:11px 13px;background:{{ n.bg }};cursor:pointer;transition:all .2s ease;box-shadow:{{ n.shadow }};animation:{{ n.cardAnim }}">
+                                <sc-if value="{{ n.isInspecting }}" hint-placeholder-val="{{ false }}">
+                                  <div style="position:absolute;top:6px;right:8px;font:700 9px/1 'IBM Plex Mono';color:#1F44D6;background:#EAF0FF;padding:3px 7px;border-radius:4px;animation:pulse 1.2s infinite">AI INSPECTING</div>
+                                </sc-if>
+                                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
+                                  <div style="display:flex;align-items:center;gap:6px">
+                                    <span style="font:700 9px/1 'IBM Plex Mono';padding:2.5px 6px;border-radius:4px;color:{{ n.stanceColor }};background:{{ n.stanceBg }}">{{ n.stance }}</span>
+                                    <span style="font:700 11px/1 'Plus Jakarta Sans';color:#1F44D6">{{ n.brand }}</span>
+                                    <span style="font:500 10px/1 'Plus Jakarta Sans';color:#8492AC">· {{ n.category }}</span>
+                                  </div>
+                                  <span style="font:700 10px/1 'IBM Plex Mono';color:{{ n.stanceColor }}">{{ n.score }} / 100</span>
+                                </div>
+                                <div style="font:700 12.5px/1.35 'Plus Jakarta Sans';color:#0E1B33;margin-bottom:4px">{{ n.headline }}</div>
+                                <div style="font:500 11px/1.45 'Plus Jakarta Sans';color:#5A6884;margin-bottom:6px">{{ n.summary }}</div>
+                                <div style="display:flex;align-items:center;justify-content:space-between;font:500 10px/1 'IBM Plex Mono';color:#8492AC">
+                                  <span>📰 {{ n.meta }}</span>
+                                  <span style="color:#5A6884;font-weight:600">{{ n.window }}</span>
+                                </div>
+                              </div>
+                            </sc-for>
+                          </div>
+                        </sc-if>
+
+                        <!-- Empty State for Category (No Backfilling!) -->
+                        <sc-if value="{{ cat.noArticles }}" hint-placeholder-val="{{ false }}">
+                          <div style="padding:14px 16px;border:1px dashed #E2E8F0;border-radius:8px;background:#FAFBFD;text-align:center;font:500 11px 'Plus Jakarta Sans';color:#94A3B8">
+                            {{ cat.emptyMessage }}
+                          </div>
+                        </sc-if>
+                      </div>
+                    </sc-for>
+
+                    <!-- Visually Separated Archive Section -->
+                    <sc-if value="{{ showArchiveSection }}" hint-placeholder-val="{{ true }}">
+                      <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:14px;margin-top:4px">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #E2E8F0">
+                          <div style="display:flex;align-items:center;gap:6px">
+                            <span style="font-size:15px">📂</span>
+                            <div>
+                              <span style="font:700 11px/1 'Plus Jakarta Sans';color:#475569;text-transform:uppercase;letter-spacing:.05em">Archive &amp; Historical Reference</span>
+                              <span style="font:500 10px/1 'Plus Jakarta Sans';color:#94A3B8;margin-left:4px">· Deduplicated FMCG Intelligence</span>
+                            </div>
+                          </div>
+                          <span style="font:700 10px/1 'IBM Plex Mono';padding:2px 7px;border-radius:4px;background:#E2E8F0;color:#475569">{{ archiveCountLabel }}</span>
+                        </div>
+
+                        <div style="display:flex;flex-direction:column;gap:8px">
+                          <sc-for list="{{ archiveFeed }}" as="an">
+                            <div onClick="{{ an.onClick }}" style="position:relative;border:1px solid {{ an.bd }};border-radius:10px;padding:10px 12px;background:{{ an.bg }};cursor:pointer;transition:all .2s ease">
+                              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+                                <div style="display:flex;align-items:center;gap:6px">
+                                  <span style="font:700 8.5px/1 'IBM Plex Mono';padding:2px 5px;border-radius:3px;color:#64748B;background:#E2E8F0">ARCHIVE</span>
+                                  <span style="font:700 11px/1 'Plus Jakarta Sans';color:#334155">{{ an.brand }}</span>
+                                  <span style="font:500 10px/1 'Plus Jakarta Sans';color:#94A3B8">· {{ an.category }}</span>
+                                </div>
+                                <span style="font:600 10px/1 'IBM Plex Mono';color:#94A3B8">Score {{ an.score }}</span>
+                              </div>
+                              <div style="font:700 12px/1.3 'Plus Jakarta Sans';color:#1E293B;margin-bottom:3px">{{ an.headline }}</div>
+                              <div style="font:500 10.5px/1.4 'Plus Jakarta Sans';color:#64748B;margin-bottom:4px">{{ an.summary }}</div>
+                              <div style="display:flex;align-items:center;justify-content:space-between;font:500 9.5px/1 'IBM Plex Mono';color:#94A3B8">
+                                <span>📰 {{ an.meta }}</span>
+                                <span>Reference context</span>
+                              </div>
+                            </div>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </sc-if>
+                  </div>
+                </div>
+
+                <!-- Agent Read & Selection Rationale -->
+                <div>
+                  <div style="font:700 11px/1 'Plus Jakarta Sans';letter-spacing:.06em;color:#5A6884;text-transform:uppercase;margin-bottom:10px">Agent Read &amp; Rationale</div>
+                  <sc-if value="{{ hasLiveSelection }}" hint-placeholder-val="{{ true }}">
+                    <div style="border:1px solid #E3E8F2;border-radius:12px;padding:16px;background:#FFFFFF;box-shadow:0 4px 18px rgba(14,27,51,0.04)">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+                        <span style="font:700 11px/1 'IBM Plex Mono';padding:4px 8px;border-radius:4px;color:{{ liveSel.stanceColor }};background:{{ liveSel.stanceBg }}">{{ liveSel.stance }} · {{ liveSel.window }}</span>
+                        <span style="font:700 12px/1 'Plus Jakarta Sans';color:#1F44D6">{{ liveSel.brand }}</span>
+                      </div>
+                      <h3 style="font:700 15px/1.35 'Plus Jakarta Sans';color:#0E1B33;margin:0 0 8px">{{ liveSel.headline }}</h3>
+                      <div style="font:500 12px/1.55 'Plus Jakarta Sans';color:#31456F;margin-bottom:12px;padding:10px 12px;border-radius:8px;background:#F5F8FF;border-left:3px solid #1F44D6">
+                        <strong style="color:#0E1B33">AI Rationale: </strong>{{ liveSel.rationale }}
+                      </div>
+                      <div style="font:700 11px/1 'Plus Jakarta Sans';letter-spacing:.06em;color:#5A6884;text-transform:uppercase;margin-bottom:8px">Specialist Panel Reads</div>
+                      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+                        <sc-for list="{{ liveAgents }}" as="la">
+                          <div style="border:1px solid #EAEFF8;border-radius:8px;padding:9px 11px;background:#FBFCFF">
+                            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+                              <span style="font:700 11px/1 'Plus Jakarta Sans';color:#0E1B33">{{ la.name }}</span>
+                              <div style="display:flex;align-items:center;gap:6px">
+                                <span style="font:700 9px/1 'IBM Plex Mono';color:{{ la.color }};background:{{ la.bg }};border-radius:4px;padding:2px 6px">{{ la.verdict }}</span>
+                                <span style="font:700 10px/1 'IBM Plex Mono';color:{{ la.color }}">{{ la.score }}</span>
+                              </div>
+                            </div>
+                            <div style="font:500 11px/1.4 'Plus Jakarta Sans';color:#5A6884">{{ la.line }}</div>
+                          </div>
+                        </sc-for>
+                      </div>
+
+                      <sc-if value="{{ hasCitations }}" hint-placeholder-val="{{ true }}">
+                        <div style="font:700 10px/1 'Plus Jakarta Sans';letter-spacing:.06em;color:#8492AC;text-transform:uppercase;margin-bottom:6px">Grounding Sources</div>
+                        <div style="display:flex;flex-wrap:wrap;gap:6px">
+                          <sc-for list="{{ liveCitations }}" as="c">
+                            <a href="{{ c.uri }}" target="_blank" rel="noopener noreferrer" style="font:500 10px/1 'IBM Plex Mono';color:#1F44D6;background:#EAF0FF;padding:4px 8px;border-radius:4px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">
+                              🔗 {{ c.title }}
+                            </a>
+                          </sc-for>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+
+              <div style="border:1px solid #E3E8F2;border-radius:12px;padding:14px 16px;background:#FBFCFF">
+                <div style="font:700 11px/1 'Plus Jakarta Sans';letter-spacing:.06em;color:#5A6884;text-transform:uppercase;margin-bottom:8px">Live Indian Market Desk Context</div>
+                <div style="font:500 12px/1.6 'Plus Jakarta Sans';color:#31456F;margin-bottom:10px">{{ liveContextSummary }}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px">
+                  <sc-for list="{{ liveKeywords }}" as="kw">
+                    <span style="font:600 10px/1 'IBM Plex Mono';color:#1F44D6;background:#EAF0FF;padding:4px 9px;border-radius:12px"># {{ kw.k }}</span>
+                  </sc-for>
+                </div>
               </div>
             </div>
           </sc-if>
@@ -707,7 +958,7 @@ class Component extends DCLogic {
       id: "m1", domain: "Personal Care", brand: "Rexona", queueLabel: "Live moments in your category",
       title: "Our logo appeared under the fourth official's arm for three seconds and it is now the meme of the tournament",
       summary: "Nobody planned this. A board side placement was caught during a sweat heavy substitution in the ninety second minute, and the crop pairs our logo with our own promise. It is spreading on two platforms at once and it costs us nothing to join.",
-      sourceLine: "Seen on X, TikTok, Reddit and our own listening tools",
+      sourceLine: "Seen on X, Instagram Reels, Reddit and our own listening tools",
       seen: "18:42", ready: "6 min 20 sec", window: "in 6 to 14 hours", windowPct: "34%",
       verdict: "Go now", vColor: "#0E9F6E", vBg: "#E6F7F0", arbBd: "#DCEFE6", arbBg: "#F3FBF7",
       score: 87, decisionClass: "concept_launch", tta: "41 min",
@@ -725,12 +976,12 @@ class Component extends DCLogic {
         ag("Creative", "Go", 90, "Three routes ready. The strongest is almost wordless: a recreated frame and four words."),
         ag("Risk", "Hold", 61, "One hard rule. The broadcast clip belongs to the broadcaster, so we recreate the shot and we never name the official."),
         ag("Commercial", "Go", 84, "Eighteen to twenty four million people reached for no media money. Cheapest reach we will see this quarter."),
-        ag("Media", "Go", 86, "X first because that is where the joke lives. Instagram forty minutes later. TikTok once the sound peaks.")
+        ag("Media", "Go", 86, "X first because that is where the joke lives. Instagram forty minutes later. YouTube Shorts once the sound peaks.")
       ],
       rationale: "Five of the six specialists say go. Risk does not argue against acting, it argues about the asset, so its objection is kept as a hard gate rather than averaged away: recreate the shot, never identify the official. The only real enemy here is the clock.",
       dissent: [
         { who: "Risk", what: "Stays on hold at sixty one. Its condition blocks publishing until the recreated asset is signed off." },
-        { who: "Media", what: "Wanted TikTok first. Overruled because the joke was born on X." }
+        { who: "Media", what: "Wanted Instagram first. Overruled because the joke was born on X." }
       ],
       caseFor: [
         "Our promise and the picture say the same thing, so the idea needs no explaining.",
@@ -777,8 +1028,8 @@ class Component extends DCLogic {
       channelNote: "Simulated for this demo. Real connectors plug into the same slots.",
       channels: [
         { name: "X", status: "Ready", color: "#0E9F6E", bg: "#E6F7F0", slot: "Recreated square asset", caption: "It did not let go.", meta: "Goes first. Undo is a delete, eight seconds." },
-        { name: "Instagram", status: "Queued", color: "#1F44D6", bg: "#EAF0FF", slot: "Four by five story render", caption: "Story and grid, no stickers", meta: "Forty minutes later, organic only." },
-        { name: "TikTok", status: "Waiting", color: "#B8770A", bg: "#FEF4E4", slot: "Nine by sixteen stitch", caption: "Stitch to the original clip", meta: "Two hours later, once the sound peaks." },
+        { name: "Instagram Reels", status: "Queued", color: "#1F44D6", bg: "#EAF0FF", slot: "Four by five story render", caption: "Story and grid, no stickers", meta: "Forty minutes later, organic only." },
+        { name: "Moj / ShareChat", status: "Waiting", color: "#B8770A", bg: "#FEF4E4", slot: "Nine by sixteen stitch", caption: "Stitch to the original clip", meta: "Two hours later, once the sound peaks." },
         { name: "Outdoor, Mumbai", status: "Held", color: "#5A6884", bg: "#F2F5FC", slot: "Six sheet digital render", caption: "Held because it cannot be pulled fast", meta: "Rules keep this one with a human." }
       ],
       undo: "Every channel here can be pulled back. A post is deleted in eight seconds and one switch halts the whole queue. Outdoor cannot be pulled quickly, so it stays with a human by rule.",
@@ -788,7 +1039,7 @@ class Component extends DCLogic {
       id: "m2", domain: "Personal Care", brand: "Rexona", queueLabel: "Live moments in your category",
       title: "The fastest trend of the week is an office prank chain and three competitors have already joined it",
       summary: "Colleagues ambush their managers with ice water. It touches sweat, recovery and confidence, so on the surface it looks made for us. Read the brand book and it is the opposite of what we stand for.",
-      sourceLine: "Seen on TikTok, Reels and competitor watch",
+      sourceLine: "Seen on Instagram Reels, YouTube Shorts, Moj and competitor watch",
       seen: "09:12", ready: "4 min 05 sec", window: "in 2 to 3 days", windowPct: "18%",
       verdict: "Do nothing", vColor: "#C13A4C", vBg: "#FCECEE", arbBd: "#F6DDE1", arbBg: "#FDF6F7",
       score: 31, decisionClass: "concept_launch", tta: "12 min",
@@ -846,7 +1097,7 @@ class Component extends DCLogic {
       channels: [
         { name: "X", status: "Not used", color: "#5A6884", bg: "#F2F5FC", slot: "No asset produced", caption: "Passed", meta: "Reason stored with the decision." },
         { name: "Instagram", status: "Not used", color: "#5A6884", bg: "#F2F5FC", slot: "No asset produced", caption: "Passed", meta: "Reason stored with the decision." },
-        { name: "TikTok", status: "Not used", color: "#5A6884", bg: "#F2F5FC", slot: "No asset produced", caption: "Passed", meta: "Reason stored with the decision." },
+        { name: "Moj / ShareChat", status: "Not used", color: "#5A6884", bg: "#F2F5FC", slot: "No asset produced", caption: "Passed", meta: "Reason stored with the decision." },
         { name: "Review", status: "Open", color: "#6A4CE0", bg: "#F0EBFF", slot: "Ninety day check booked", caption: "Was passing right?", meta: "We will grade our own call." }
       ],
       undo: "Nothing was published, so there is nothing to pull back. The choice itself is written down, with the two specialists who disagreed, so it can be argued with later.",
@@ -1017,7 +1268,7 @@ class Component extends DCLogic {
       id: "m5", domain: "Personal Care", brand: "Rexona", queueLabel: "Moments we have seen before",
       title: "We have seen this exact shape of moment before, and last time it did not work",
       summary: "A runner collapses near the line and a rival helps them over. Warm, fast, and a very good fit for our promise. We acted on a near identical moment in 2024 and the record says it underperformed badly.",
-      sourceLine: "Seen on X and TikTok, matched to one past decision",
+      sourceLine: "Seen on Instagram Reels, YouTube Shorts, Moj, matched to one past decision",
       seen: "14:05", ready: "5 min 10 sec", window: "in 10 to 20 hours", windowPct: "40%",
       verdict: "Go smaller", vColor: "#B8770A", vBg: "#FEF4E4", arbBd: "#F7E7C8", arbBg: "#FEF9EF",
       score: 58, decisionClass: "concept_launch", tta: "29 min",
@@ -1056,7 +1307,7 @@ class Component extends DCLogic {
       replay: {
         thenDate: "April 2024, past decision",
         thenTitle: "We went big. Score seventy one, hero film and paid support in four markets.",
-        thenOutcome: "Engagement came in at four tenths of forecast. Favourability did not move. One negative press mention on tone. Three hundred and ten thousand dollars of media spent quietly for nothing.",
+        thenOutcome: "Engagement came in at four tenths of forecast. Favourability did not move. One negative press mention on tone. Twenty-five lakh rupees (₹25,00,000) of media spent quietly for nothing.",
         nowTitle: "We go small. Score fifty eight, a shared post and nothing else.",
         nowOutcome: "Nothing about the technology changed. Four recorded outcomes changed the price of this idea. Zero spend, a small expected lift, and we are out of it in eight seconds if it turns."
       },
@@ -1073,7 +1324,7 @@ class Component extends DCLogic {
       ],
       decay: [64, 68, 60, 50, 40, 30, 20, 12],
       impact: [
-        { label: "Money not wasted", value: "310K dollars", note: "What the same idea cost us in 2024." },
+        { label: "Money not wasted", value: "₹25 Lakh", note: "What the same idea cost us in 2024." },
         { label: "Score corrected by memory", value: "74 to 58", note: "Nobody rewrote a rule. The record did it." },
         { label: "Time to reverse", value: "8 seconds", note: "A shared post can simply be removed." }
       ],
@@ -1381,7 +1632,7 @@ class Component extends DCLogic {
         moments: ["m1", "m3", "m5", "m8"],
         kpis: [
           { label: "Free reach earned", value: "64M", delta: "this quarter", color: "#0E9F6E", note: "No media money behind it." },
-          { label: "Money not spent", value: "310K dollars", delta: "avoided", color: "#1F44D6", note: "Plans the record says would not pay." },
+          { label: "Money not spent", value: "₹25 Lakh", delta: "avoided", color: "#1F44D6", note: "Plans the record says would not pay." },
           { label: "Plans pulled in time", value: "3", delta: "all reversed", color: "#B8770A", note: "Every one inside its undo window." },
           { label: "Cost per thousand", value: "Down 41%", delta: "year on year", color: "#0E9F6E", note: "Organic first sequencing." }
         ] },
@@ -1440,6 +1691,21 @@ class Component extends DCLogic {
     phase: 8, playing: false, decisions: {},
     clock: 41, clockTarget: 41, avg: 43.6, runs: 94, lastRun: null,
     policy: { concept_launch: 2, localised_variant: 3, paid_media: 2, brand_book_change: 0, supply_move: 3 },
+    newsInsights: null,
+    liveNews: [],
+    categoryGroups: [],
+    archiveArticles: [],
+    selectedCategoryFilter: 'all',
+    liveContext: null,
+    liveMode: 'demo',
+    liveSelectedId: null,
+    liveCount: 0,
+    autoScanSec: 600,
+    isScanningActive: false,
+    inspectingId: null,
+    selectedCelebrationId: null,
+    agentMeshState: "Mesh Standby · Polling stream",
+    agentMeshColor: "#1F44D6",
     feed: [
       { text: "Chair agent ruled on the fourth official moment. Score 87.", t: "6 minutes ago", color: "#0E9F6E" },
       { text: "Legal opened a gate: recreated asset only, official not named.", t: "9 minutes ago", color: "#B8770A" },
@@ -1458,10 +1724,251 @@ class Component extends DCLogic {
 
   timers = [];
   componentDidMount() {
-    const jitter = 36 + Math.random() * 12;
-    this.setState({ avg: Math.round(jitter * 10) / 10 });
+    this.fetchLedgerData();
+    this.fetchLiveInsights();
+    this.connectLiveStream();
+
+    this.scanInterval = setInterval(() => {
+      this.setState(s => {
+        if (s.autoScanSec <= 1) {
+          setTimeout(() => { if (!this.state.isScanningActive) this.onScanNow(); }, 10);
+          return { autoScanSec: 600 };
+        }
+        return { autoScanSec: s.autoScanSec - 1 };
+      });
+    }, 1000);
+
+    // Initial role check on mount
+    setTimeout(() => {
+      const savedRole = localStorage.getItem('next_operator_role');
+      const urlParams = new URLSearchParams(window.location.search);
+      if (!savedRole || urlParams.get('selectRole') === 'true' || !sessionStorage.getItem('next_cc_role_picked')) {
+        window.openCcRoleModal && window.openCcRoleModal();
+      }
+    }, 400);
+
+    window.ccInstance = this;
   }
-  componentWillUnmount() { this.timers.forEach(clearTimeout); clearInterval(this.ticker); }
+
+  fetchLedgerData() {
+    fetch('/api/ledger')
+      .then(res => res.json())
+      .then(data => {
+        const rawEntries = Array.isArray(data) ? data : (data && data.ledger ? data.ledger : []);
+        if (Array.isArray(rawEntries) && rawEntries.length > 0) {
+          const mapped = rawEntries.map(e => ({
+            id: e.blockId || e.id || ('Block #' + (e.blockIndex || 1)),
+            sig: (e.brand || 'HUL Brand') + ' · ' + (e.signalHeadline || e.directive || e.summary || 'Strategic decision'),
+            verdict: e.choice === 'STAND_DOWN' ? 'Stood down' : (e.choice === 'APPROVE_OVERRIDE' ? 'Overridden' : 'Approved'),
+            score: String(e.opportunityScore || 90),
+            outcome: e.directive || e.notes || (e.choice === 'STAND_DOWN' ? 'Stood down on record' : 'Live on Meta Reels & Blinkit'),
+            color: e.choice === 'STAND_DOWN' ? '#C13A4C' : '#0E9F6E',
+            rowBg: '#FFFFFF'
+          }));
+
+          // Compute real average latency if available
+          let validLatencies = [];
+          rawEntries.forEach(e => {
+            if (e.latency) {
+              const num = parseFloat(String(e.latency).replace(/[^0-9.]/g, ''));
+              if (!isNaN(num) && num > 0) validLatencies.push(num);
+            }
+          });
+          const avgVal = validLatencies.length > 0 
+            ? (validLatencies.reduce((a, b) => a + b, 0) / validLatencies.length)
+            : 43.6;
+
+          this.setState({ ledger: mapped, avg: Number(avgVal) || 43.6 });
+        } else {
+          this.setState({ ledger: [], avg: 43.6 });
+        }
+      })
+      .catch(() => {});
+  }
+
+  connectLiveStream() {
+    if (typeof EventSource === 'undefined') {
+      this.startPolling();
+      return;
+    }
+    try {
+      const es = new EventSource('/api/news/stream');
+      this.es = es;
+      es.addEventListener('hello', e => this.onHello(JSON.parse(e.data)));
+      es.addEventListener('item', e => this.onLiveItem(JSON.parse(e.data)));
+      es.addEventListener('heartbeat', e => {
+        try {
+          const data = JSON.parse(e.data);
+          if (data.nextRefreshInSec !== undefined) {
+            this.setState({ autoScanSec: data.nextRefreshInSec });
+          }
+        } catch {}
+      });
+      es.addEventListener('agent_log', e => {
+        try {
+          const log = JSON.parse(e.data);
+          this.setState(s => ({
+            agentMeshState: (log.agent ? log.agent + ': ' : '') + log.message,
+            agentMeshColor: '#0E9F6E',
+            feed: [{ text: `🤖 ${log.agent || 'Agent'}: ${log.message}`, t: 'just now', color: '#1F44D6' }, ...s.feed].slice(0, 40)
+          }));
+        } catch {}
+      });
+      es.addEventListener('new_signal', () => {
+        this.fetchLiveInsights();
+      });
+      es.addEventListener('decision_executed', e => {
+        try {
+          const res = JSON.parse(e.data);
+          this.setState(s => ({
+            feed: [{ text: `⚡ EXECUTION DISPATCHED: ${res.headline || res.brand} (Adapters: Meta, Instagram Reels, Blinkit, Zepto)`, t: 'just now', color: '#0E9F6E' }, ...s.feed].slice(0, 40)
+          }));
+        } catch {}
+      });
+      es.addEventListener('context', e => {
+        try { this.setState({ liveContext: JSON.parse(e.data) }); } catch {}
+      });
+      es.addEventListener('status', e => {
+        try { this.setState({ liveMode: JSON.parse(e.data).mode }); } catch {}
+      });
+      es.onerror = () => {
+        if (this.es) { this.es.close(); this.es = null; }
+        this.startPolling();
+      };
+    } catch (err) {
+      this.startPolling();
+    }
+  }
+
+  onHello(data) {
+    if (data && data.mode) {
+      this.setState({ liveMode: data.mode });
+    }
+  }
+
+  onLiveItem(item) {
+    if (!item || !item.id) return;
+    this.setState(s => {
+      if (s.liveNews.some(n => n.id === item.id)) return null;
+      const updated = [item, ...s.liveNews].slice(0, 24);
+      const feedLine = {
+        text: '📡 ' + item.brand + ' · ' + item.headline,
+        t: 'just now · live agent',
+        color: item.stanceColor || '#1F44D6'
+      };
+      return {
+        liveNews: updated,
+        liveCount: s.liveCount + 1,
+        liveSelectedId: s.liveSelectedId || item.id,
+        feed: [feedLine, ...s.feed].slice(0, 40)
+      };
+    });
+  }
+
+  startPolling() {
+    this.setState({ liveMode: 'polling' });
+    if (this.pollTimer) clearInterval(this.pollTimer);
+    this.pollTimer = setInterval(() => this.fetchLiveInsights(), 30000);
+  }
+
+  fetchLiveInsights() {
+    fetch('/api/news/hul-insights')
+      .then(res => res.json())
+      .then(res => {
+        if (!res || !res.insights) return;
+        const insights = res.insights;
+        const india = Array.isArray(insights.indiaMarketNews) ? insights.indiaMarketNews : [];
+        const global = Array.isArray(insights.globalNews) ? insights.globalNews : [];
+        const combined = [...india, ...global];
+        const groups = Array.isArray(insights.categoryGroups) ? insights.categoryGroups : [];
+        const archive = Array.isArray(insights.archiveArticles) ? insights.archiveArticles : [];
+        
+        this.setState(s => {
+          const existingIds = new Set(s.liveNews.map(n => n.id));
+          const newItems = combined.filter(n => n && n.id && !existingIds.has(n.id));
+          const merged = [...newItems, ...s.liveNews].slice(0, 40);
+          const firstId = s.liveSelectedId || (merged[0] ? merged[0].id : null);
+          return {
+            newsInsights: insights,
+            liveNews: merged.length ? merged : s.liveNews,
+            categoryGroups: groups.length ? groups : s.categoryGroups,
+            archiveArticles: archive.length ? archive : s.archiveArticles,
+            liveContext: insights.marketContext || s.liveContext,
+            liveMode: res.mode || s.liveMode,
+            liveSelectedId: firstId,
+            liveCount: s.liveCount + newItems.length
+          };
+        });
+      })
+      .catch(err => {
+        console.warn("Live insights fetch error:", err);
+      });
+  }
+
+  selectCategoryFilter(catId) {
+    this.setState({ selectedCategoryFilter: catId });
+  }
+
+  onScanNow() {
+    if (this.state.isScanningActive) return;
+    this.setState({
+      isScanningActive: true,
+      agentMeshState: "Radar sweeping FMCG feeds & evaluating 6 agents...",
+      agentMeshColor: "#1F44D6"
+    });
+
+    // Fun animated cycling through news articles
+    const news = this.state.liveNews;
+    let idx = 0;
+    const cycleTimer = setInterval(() => {
+      if (news && news.length > 0) {
+        this.setState({ inspectingId: news[idx % news.length].id });
+        idx++;
+      }
+    }, 280);
+
+    fetch('/api/news/refresh-now', { method: 'POST' })
+      .then(res => res.json())
+      .then(() => {
+        setTimeout(() => {
+          clearInterval(cycleTimer);
+          this.fetchLiveInsights();
+          const targetId = (this.state.liveNews && this.state.liveNews[0]) ? this.state.liveNews[0].id : null;
+          this.setState({
+            isScanningActive: false,
+            inspectingId: null,
+            liveSelectedId: targetId,
+            selectedCelebrationId: targetId,
+            agentMeshState: "Scan complete. Top cultural opportunity synthesized.",
+            agentMeshColor: "#0E9F6E",
+            autoScanSec: 600
+          });
+          setTimeout(() => {
+            this.setState({ selectedCelebrationId: null });
+          }, 2400);
+        }, 1800);
+      })
+      .catch(() => {
+        clearInterval(cycleTimer);
+        this.setState({ isScanningActive: false, inspectingId: null });
+      });
+  }
+
+  componentWillUnmount() {
+    this.timers.forEach(clearTimeout);
+    clearInterval(this.ticker);
+    if (this.pollTimer) clearInterval(this.pollTimer);
+    if (this.scanInterval) clearInterval(this.scanInterval);
+    if (this.es) { this.es.close(); this.es = null; }
+  }
+
+  selectLiveItem(id) {
+    this.setState({ liveSelectedId: id });
+  }
+
+  get liveSelected() {
+    return this.state.liveNews.find(n => n.id === this.state.liveSelectedId) || this.state.liveNews[0] || null;
+  }
 
   get role() { return this.data.roles.find(r => r.id === this.state.roleId); }
   get m() { return this.data.moments[this.state.momentId]; }
@@ -1469,6 +1976,14 @@ class Component extends DCLogic {
   get tabsFor() {
     const base = this.role.tabs.slice();
     if (this.state.roleId === "leadership") return base;
+    if (this.state.roleId !== "legal" && base.indexOf("live") < 0) {
+      const ovIdx = base.indexOf("overview");
+      if (ovIdx >= 0) {
+        base.splice(ovIdx + 1, 0, "live");
+      } else {
+        base.unshift("live");
+      }
+    }
     if (this.m.replay && base.indexOf("ledger") < 0) base.push("ledger");
     if (this.m.concepts && base.indexOf("creative") < 0 && this.state.roleId !== "legal") base.push("creative");
     return base;
@@ -1499,7 +2014,7 @@ class Component extends DCLogic {
   play() {
     this.timers.forEach(clearTimeout); this.timers = []; clearInterval(this.ticker);
     const base = parseInt(this.m.tta, 10) || 40;
-    const target = Math.max(6, Math.round((base + (Math.random() * 8 - 4)) * 10) / 10);
+    const target = Math.max(6, Math.round(base * 10) / 10);
     this.setState({ phase: 0, playing: true, clock: 0, clockTarget: target });
     const started = Date.now(), dur = 3600;
     this.ticker = setInterval(() => {
@@ -1511,16 +2026,37 @@ class Component extends DCLogic {
       this.timers.push(setTimeout(() => this.setState({ phase: i, playing: i < 8 }), i * (dur / 8)));
     }
     this.timers.push(setTimeout(() => {
-      this.setState(s => ({
-        clock: target, lastRun: target, runs: s.runs + 1,
-        avg: Math.round(((s.avg * 4 + target) / 5) * 10) / 10,
-        feed: [{ text: "Loop run on the " + this.m.brand + " moment. Ready for a person in " + target.toFixed(1) + " minutes.", t: "just now", color: "#1F44D6" }].concat(s.feed)
-      }));
+      this.setState(s => {
+        const currentAvg = (typeof s.avg === 'number' && !isNaN(s.avg)) ? s.avg : (parseFloat(s.avg) || 43.6);
+        const newAvg = Math.round(((currentAvg * 4 + target) / 5) * 10) / 10;
+        return {
+          clock: target, lastRun: target, runs: s.runs + 1,
+          avg: newAvg,
+          feed: [{ text: "Loop run on the " + this.m.brand + " moment. Ready for a person in " + (typeof target === 'number' ? target.toFixed(1) : target) + " minutes.", t: "just now", color: "#1F44D6" }].concat(s.feed)
+        };
+      });
     }, dur + 60));
   }
   decide(kind) {
     const id = this.state.momentId;
     const line = { approve: "You approved the " + this.m.brand + " call. It is going live now.", edit: "You changed a detail on the " + this.m.brand + " call, then approved it.", decline: "You declined the " + this.m.brand + " call. Your reason is on the record." }[kind];
+    
+    // Wire real decision execution to backend ledger
+    const choiceMap = { approve: 'APPROVE_AUTOMATE', edit: 'APPROVE_OVERRIDE', decline: 'STAND_DOWN' };
+    fetch('/api/decision/execute', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        signalId: id,
+        brand: this.m.brand,
+        choice: choiceMap[kind] || 'APPROVE_AUTOMATE',
+        headline: this.m.title,
+        rationale: this.m.rationale || line
+      })
+    }).then(res => res.json()).then(data => {
+      this.fetchLedgerData();
+    }).catch(() => {});
+
     this.setState(s => ({
       decisions: { ...s.decisions, [id]: kind },
       feed: [{ text: line, t: "just now", color: kind === "decline" ? "#C13A4C" : "#0E9F6E" }].concat(s.feed),
@@ -1546,14 +2082,16 @@ class Component extends DCLogic {
     const st = this.state, role = this.role, m = this.m, tabs = this.tabsFor;
     const vc = v => v === "Go" ? "#0E9F6E" : v === "Stop" ? "#C13A4C" : "#B8770A";
     const vbg = v => v === "Go" ? "#E6F7F0" : v === "Stop" ? "#FCECEE" : "#FEF4E4";
-    const tabNames = { overview: "The moment", debate: "What the agents said", creative: "The work", risk: "Risk and rules", governance: "Permissions", channels: "Where it runs", impact: "The numbers", ledger: "Memory", portfolio: "All live calls", board: "Board view" };
+    const tabNames = { overview: "The moment", live: "Live intelligence", debate: "What the agents said", creative: "The work", risk: "Risk and rules", governance: "Permissions", channels: "Where it runs", impact: "The numbers", ledger: "Memory", portfolio: "All live calls", board: "Board view" };
     const tabCounts = {
-      overview: "6", debate: "6", creative: String((m.concepts || []).length), risk: String((m.risks || []).length),
+      overview: "6", live: String(st.liveNews.length), debate: "6", creative: String((m.concepts || []).length), risk: String((m.risks || []).length),
       governance: "5", channels: String((m.channels || []).length), impact: "3", ledger: String(st.ledger.length), portfolio: "8", board: "3"
     };
     const decided = st.decisions[st.momentId];
     const autoRun = this.level >= 3;
     const ring = Math.round(m.score / 100 * 327) + " 327";
+
+    const sel = this.liveSelected;
 
     const roleMoments = this.queueIds.map(id => this.data.moments[id]);
     const undecided = role.moments.filter(id => !st.decisions[id]).length;
@@ -1590,18 +2128,249 @@ class Component extends DCLogic {
       ]
     }[st.roleId];
 
+    const safeAvgNumber = (typeof st.avg === 'number' && !isNaN(st.avg)) ? st.avg : (parseFloat(st.avg) || 43.6);
+    const safeClockNumber = (typeof st.clock === 'number' && !isNaN(st.clock)) ? st.clock : (parseFloat(st.clock) || 41.0);
+    const safeLastRun = (typeof st.lastRun === 'number' && !isNaN(st.lastRun)) ? st.lastRun : (st.lastRun ? parseFloat(st.lastRun) : null);
+
     return {
       modeLabel: this.props.mode === "Live data" ? "Live data" : "Demo mode",
       modeNote: this.props.mode === "Live data" ? "Reading real feeds. Falls back to demo if a feed drops." : "Prepared moments. Runs the same way every time.",
       waitingCount: undecided + " now",
-      avgTta: st.avg.toFixed(1) + " min",
-      liveClock: st.clock.toFixed(1) + " min",
+      avgTta: safeAvgNumber.toFixed(1) + " min",
+      liveClock: safeClockNumber.toFixed(1) + " min",
       liveClockColor: st.playing ? "#1F44D6" : "#0E9F6E",
-      liveClockNote: st.playing ? "Loop running now" : st.lastRun ? "Last run took " + st.lastRun.toFixed(1) + " min" : "Run the loop to watch it",
+      liveClockNote: st.playing ? "Loop running now" : (safeLastRun !== null && !isNaN(safeLastRun)) ? "Last run took " + safeLastRun.toFixed(1) + " min" : "Run the loop to watch it",
       runLabel: st.playing ? "Running the loop" : "Run the loop",
       onRun: () => this.play(),
+      onStartWalkthrough: () => window.startCcWalkthroughTour && window.startCcWalkthroughTour(),
+      onOpenRoleModal: () => window.openCcRoleModal && window.openCcRoleModal(),
       runCount: st.runs + " loops run",
       role: { ...role, initials: role.initials, color: role.accent },
+
+      autoScanCountdown: String(Math.floor(st.autoScanSec / 60)).padStart(2, '0') + ':' + String(st.autoScanSec % 60).padStart(2, '0'),
+      onScanNow: () => this.onScanNow(),
+      isScanningActive: st.isScanningActive,
+      scannerStatusTitle: st.isScanningActive ? '⚡ Multi-Agent Radar Scanning...' : 'Real-Time FMCG Grounded News Stream',
+      scannerStatusSub: st.isScanningActive ? 'Evaluating 7 specialist nodes against HUL brand constitutions' : 'Synchronized with live FMCG web wires & automated 10-minute crawl',
+      agentMeshState: st.agentMeshState,
+      agentMeshColor: st.agentMeshColor,
+      activeAgentChips: [
+        { name: "Cultural Signal", status: st.isScanningActive ? "Scanning Wires" : "Active", color: "#1F44D6", bg: "#F0F5FF", bd: "#C7D6FF", dotColor: "#1F44D6", anim: st.isScanningActive ? "agentBlink 0.6s infinite" : "none" },
+        { name: "Brand Voice", status: st.isScanningActive ? "Checking Align" : "Active", color: "#0E9F6E", bg: "#E6F7F0", bd: "#A3E0C8", dotColor: "#0E9F6E", anim: st.isScanningActive ? "agentBlink 0.8s infinite" : "none" },
+        { name: "Legal / ASCI", status: st.isScanningActive ? "Auditing Code" : "Active", color: "#B8770A", bg: "#FEF4E4", bd: "#F9DCB0", dotColor: "#B8770A", anim: st.isScanningActive ? "agentBlink 0.7s infinite" : "none" },
+        { name: "Commercial Media", status: st.isScanningActive ? "Modeling ROAS" : "Active", color: "#6A4CE0", bg: "#F0EBFF", bd: "#D5C8F8", dotColor: "#6A4CE0", anim: st.isScanningActive ? "agentBlink 0.9s infinite" : "none" },
+        { name: "Channel Fit", status: st.isScanningActive ? "Blinkit/Meta" : "Active", color: "#1F44D6", bg: "#F0F5FF", bd: "#C7D6FF", dotColor: "#1F44D6", anim: st.isScanningActive ? "agentBlink 0.65s infinite" : "none" },
+        { name: "PR Resilience", status: st.isScanningActive ? "Trolling Test" : "Active", color: "#C13A4C", bg: "#FCECEE", bd: "#F6BEC5", dotColor: "#C13A4C", anim: st.isScanningActive ? "agentBlink 0.75s infinite" : "none" },
+        { name: "Supply Chain", status: st.isScanningActive ? "Inventory Gate" : "Active", color: "#0E9F6E", bg: "#E6F7F0", bd: "#A3E0C8", dotColor: "#0E9F6E", anim: st.isScanningActive ? "agentBlink 0.85s infinite" : "none" }
+      ],
+
+      liveMode:      st.liveMode === 'live' ? 'LIVE' : st.liveMode === 'polling' ? 'POLLING' : 'DEMO',
+      liveModeColor: st.liveMode === 'live' ? '#0E9F6E' : st.liveMode === 'polling' ? '#1F44D6' : '#B8770A',
+      liveModeBg:    st.liveMode === 'live' ? '#E6F7F0' : st.liveMode === 'polling' ? '#EAF0FF' : '#FEF4E4',
+      liveModeNote:  st.liveMode === 'live' ? 'Streaming grounded news. Agent reads every item as it lands.'
+                   : st.liveMode === 'polling' ? 'Stream unavailable. Refreshing every 30 seconds.'
+                   : 'No live feed. Showing seeded intelligence.',
+      liveCountLabel: st.liveNews.length + ' live signals across 5 categories',
+      hasLiveNews: st.liveNews.length > 0,
+      noLiveNews:  st.liveNews.length === 0,
+
+      // Category definitions & grouping
+      categoryFilterTabs: (() => {
+        const catCounts = { personal: 0, beauty: 0, home: 0, foods: 0, supply: 0 };
+        st.liveNews.forEach(n => {
+          const c = String(n.category || '').toLowerCase();
+          if (c.includes('personal')) catCounts.personal++;
+          else if (c.includes('beauty') || c.includes('wellbeing')) catCounts.beauty++;
+          else if (c.includes('home')) catCounts.home++;
+          else if (c.includes('food') || c.includes('refreshment') || c.includes('tea') || c.includes('beverage')) catCounts.foods++;
+          else if (c.includes('supply') || c.includes('commerce') || c.includes('logistics') || c.includes('distribution')) catCounts.supply++;
+          else catCounts.personal++;
+        });
+
+        const activeFilter = st.selectedCategoryFilter || 'all';
+        const tabs = [
+          {
+            id: 'all', label: 'All Categories', icon: '🌐', count: st.liveNews.length,
+            bg: activeFilter === 'all' ? '#1F44D6' : '#FFFFFF',
+            bd: activeFilter === 'all' ? '#1F44D6' : '#E2E8F0',
+            color: activeFilter === 'all' ? '#FFFFFF' : '#475569',
+            badgeBg: activeFilter === 'all' ? 'rgba(255,255,255,0.25)' : '#F1F5F9',
+            badgeColor: activeFilter === 'all' ? '#FFFFFF' : '#64748B',
+            onClick: () => this.selectCategoryFilter('all')
+          },
+          {
+            id: 'personal', label: 'Personal Care', icon: '🧼', count: catCounts.personal,
+            bg: activeFilter === 'personal' ? '#1F44D6' : '#FFFFFF',
+            bd: activeFilter === 'personal' ? '#1F44D6' : '#E2E8F0',
+            color: activeFilter === 'personal' ? '#FFFFFF' : '#475569',
+            badgeBg: activeFilter === 'personal' ? 'rgba(255,255,255,0.25)' : '#F1F5F9',
+            badgeColor: activeFilter === 'personal' ? '#FFFFFF' : '#64748B',
+            onClick: () => this.selectCategoryFilter('personal')
+          },
+          {
+            id: 'beauty', label: 'Beauty & Wellbeing', icon: '✨', count: catCounts.beauty,
+            bg: activeFilter === 'beauty' ? '#1F44D6' : '#FFFFFF',
+            bd: activeFilter === 'beauty' ? '#1F44D6' : '#E2E8F0',
+            color: activeFilter === 'beauty' ? '#FFFFFF' : '#475569',
+            badgeBg: activeFilter === 'beauty' ? 'rgba(255,255,255,0.25)' : '#F1F5F9',
+            badgeColor: activeFilter === 'beauty' ? '#FFFFFF' : '#64748B',
+            onClick: () => this.selectCategoryFilter('beauty')
+          },
+          {
+            id: 'home', label: 'Home Care', icon: '🧺', count: catCounts.home,
+            bg: activeFilter === 'home' ? '#1F44D6' : '#FFFFFF',
+            bd: activeFilter === 'home' ? '#1F44D6' : '#E2E8F0',
+            color: activeFilter === 'home' ? '#FFFFFF' : '#475569',
+            badgeBg: activeFilter === 'home' ? 'rgba(255,255,255,0.25)' : '#F1F5F9',
+            badgeColor: activeFilter === 'home' ? '#FFFFFF' : '#64748B',
+            onClick: () => this.selectCategoryFilter('home')
+          },
+          {
+            id: 'foods', label: 'Foods & Refreshment', icon: '☕', count: catCounts.foods,
+            bg: activeFilter === 'foods' ? '#1F44D6' : '#FFFFFF',
+            bd: activeFilter === 'foods' ? '#1F44D6' : '#E2E8F0',
+            color: activeFilter === 'foods' ? '#FFFFFF' : '#475569',
+            badgeBg: activeFilter === 'foods' ? 'rgba(255,255,255,0.25)' : '#F1F5F9',
+            badgeColor: activeFilter === 'foods' ? '#FFFFFF' : '#64748B',
+            onClick: () => this.selectCategoryFilter('foods')
+          },
+          {
+            id: 'supply', label: 'Supply Chain & Quick Commerce', icon: '⚡', count: catCounts.supply,
+            bg: activeFilter === 'supply' ? '#1F44D6' : '#FFFFFF',
+            bd: activeFilter === 'supply' ? '#1F44D6' : '#E2E8F0',
+            color: activeFilter === 'supply' ? '#FFFFFF' : '#475569',
+            badgeBg: activeFilter === 'supply' ? 'rgba(255,255,255,0.25)' : '#F1F5F9',
+            badgeColor: activeFilter === 'supply' ? '#FFFFFF' : '#64748B',
+            onClick: () => this.selectCategoryFilter('supply')
+          }
+        ];
+
+        if (st.archiveArticles && st.archiveArticles.length > 0) {
+          tabs.push({
+            id: 'archive', label: 'Archive', icon: '📂', count: st.archiveArticles.length,
+            bg: activeFilter === 'archive' ? '#475569' : '#FFFFFF',
+            bd: activeFilter === 'archive' ? '#475569' : '#E2E8F0',
+            color: activeFilter === 'archive' ? '#FFFFFF' : '#475569',
+            badgeBg: activeFilter === 'archive' ? 'rgba(255,255,255,0.25)' : '#F1F5F9',
+            badgeColor: activeFilter === 'archive' ? '#FFFFFF' : '#64748B',
+            onClick: () => this.selectCategoryFilter('archive')
+          });
+        }
+        return tabs;
+      })(),
+
+      categorySections: (() => {
+        const catDefs = [
+          { id: 'personal', name: 'Personal Care', icon: '🧼', brands: 'Rexona, Lifebuoy, Lux, Pears', keywords: ['personal', 'skin', 'soap', 'hygiene', 'bath'] },
+          { id: 'beauty', name: 'Beauty & Wellbeing', icon: '✨', brands: "Dove, Sunsilk, Pond's, Tresemme, Lakme", keywords: ['beauty', 'wellbeing', 'hair', 'dove', 'sunsilk', 'pond', 'lakme'] },
+          { id: 'home', name: 'Home Care', icon: '🧺', brands: 'Surf Excel, Rin, Vim, Comfort, Domex', keywords: ['home', 'laundry', 'detergent', 'surf', 'rin', 'vim', 'dishwash'] },
+          { id: 'foods', name: 'Foods & Refreshment', icon: '☕', brands: "Knorr, Kissan, Brooke Bond, Bru, Horlicks, Kwality Wall's", keywords: ['food', 'refreshment', 'tea', 'coffee', 'soup', 'ketchup', 'beverage', 'ice cream', 'horlicks', 'red label'] },
+          { id: 'supply', name: 'Supply Chain & Quick Commerce', icon: '⚡', brands: 'Blinkit, Zepto, Swiggy Instamart, Depots, Distributors', keywords: ['supply', 'commerce', 'logistics', 'delivery', 'distributor', 'depot', 'stock', 'zepto', 'blinkit', 'instamart'] }
+        ];
+
+        const activeFilter = st.selectedCategoryFilter || 'all';
+        const visibleDefs = (activeFilter === 'all' || activeFilter === 'archive')
+          ? catDefs 
+          : catDefs.filter(d => d.id === activeFilter);
+
+        return visibleDefs.map(def => {
+          // Filter live articles assigned to this category
+          const articles = st.liveNews.filter(n => {
+            const c = String(n.category || '').toLowerCase();
+            if (def.id === 'personal' && c.includes('personal')) return true;
+            if (def.id === 'beauty' && (c.includes('beauty') || c.includes('wellbeing'))) return true;
+            if (def.id === 'home' && c.includes('home')) return true;
+            if (def.id === 'foods' && (c.includes('food') || c.includes('refreshment') || c.includes('tea') || c.includes('beverage'))) return true;
+            if (def.id === 'supply' && (c.includes('supply') || c.includes('commerce') || c.includes('logistics') || c.includes('distribution'))) return true;
+            return false;
+          });
+
+          return {
+            id: def.id,
+            name: def.name,
+            icon: def.icon,
+            brands: def.brands,
+            countLabel: articles.length + ' signal' + (articles.length === 1 ? '' : 's'),
+            badgeBg: articles.length > 0 ? '#EAF0FF' : '#F1F5F9',
+            badgeColor: articles.length > 0 ? '#1F44D6' : '#94A3B8',
+            hasArticles: articles.length > 0,
+            noArticles: articles.length === 0,
+            emptyMessage: 'No qualifying live signals currently detected for ' + def.name + ' in this cycle.',
+            articles: articles.map(n => ({
+              id: n.id,
+              headline: n.headline,
+              summary: n.summary,
+              brand: n.brand || 'HUL Portfolio',
+              category: n.category || def.name,
+              meta: (n.source || 'Wire') + ' · ' + (n.publishedAt || 'Recent') + ' · ' + (n.region || 'India'),
+              stance: (n.analysis && n.analysis.stance) || 'MONITOR',
+              stanceColor: n.stanceColor || '#1F44D6',
+              stanceBg: n.stanceBg || '#EAF0FF',
+              score: String((n.analysis && n.analysis.relevance) || 85),
+              window: ((n.analysis && n.analysis.windowHours) || 24) + 'h window',
+              bd: n.id === st.liveSelectedId ? '#1F44D6' : (n.id === st.inspectingId ? '#0E9F6E' : '#E7EDF9'),
+              bg: n.id === st.liveSelectedId ? '#F5F8FF' : (n.id === st.inspectingId ? '#E6F7F0' : '#FFFFFF'),
+              shadow: n.id === st.liveSelectedId ? '0 4px 14px rgba(31,68,214,0.12)' : 'none',
+              cardAnim: n.id === st.selectedCelebrationId ? 'selectCelebration 1.8s ease' : 'none',
+              isInspecting: n.id === st.inspectingId,
+              onClick: () => this.selectLiveItem(n.id)
+            }))
+          };
+        });
+      })(),
+
+      showArchiveSection: (st.selectedCategoryFilter === 'all' || st.selectedCategoryFilter === 'archive') && st.archiveArticles && st.archiveArticles.length > 0,
+      archiveCountLabel: (st.archiveArticles ? st.archiveArticles.length : 0) + ' archived records',
+      archiveFeed: (st.archiveArticles || []).map(an => ({
+        id: an.id,
+        headline: an.headline,
+        summary: an.summary,
+        brand: an.brand || 'FMCG Market',
+        category: an.category || 'Historical Intelligence',
+        meta: (an.source || 'Archive Wire') + ' · ' + (an.publishedAt || 'Historical') + ' · ' + (an.region || 'India'),
+        score: String((an.analysis && an.analysis.relevance) || 70),
+        bd: an.id === st.liveSelectedId ? '#475569' : '#E2E8F0',
+        bg: an.id === st.liveSelectedId ? '#F1F5F9' : '#FFFFFF',
+        onClick: () => this.selectLiveItem(an.id)
+      })),
+
+      liveFeed: st.liveNews.map(n => ({
+        id: n.id, headline: n.headline, summary: n.summary,
+        brand: n.brand, category: n.category,
+        meta: n.source + ' · ' + n.publishedAt + ' · ' + n.region,
+        stance: n.analysis.stance, stanceColor: n.stanceColor, stanceBg: n.stanceBg,
+        score: String(n.analysis.relevance),
+        pct: n.analysis.relevance + '%',
+        window: n.analysis.windowHours + 'h window',
+        bd: n.id === st.liveSelectedId ? '#1F44D6' : (n.id === st.inspectingId ? '#0E9F6E' : '#E7EDF9'),
+        bg: n.id === st.liveSelectedId ? '#F5F8FF' : (n.id === st.inspectingId ? '#E6F7F0' : '#FFFFFF'),
+        shadow: n.id === st.liveSelectedId ? '0 4px 14px rgba(31,68,214,0.12)' : 'none',
+        cardAnim: n.id === st.selectedCelebrationId ? 'selectCelebration 1.8s ease' : 'none',
+        isInspecting: n.id === st.inspectingId,
+        onClick: () => this.selectLiveItem(n.id)
+      })),
+
+      hasLiveSelection: !!sel,
+      liveSel: sel ? {
+        headline: sel.headline, summary: sel.summary, rationale: sel.analysis.rationale,
+        stance: sel.analysis.stance, stanceColor: sel.stanceColor, stanceBg: sel.stanceBg,
+        score: String(sel.analysis.relevance), ring: Math.round(sel.analysis.relevance / 100 * 327) + ' 327',
+        brand: sel.brand, category: sel.category, source: sel.source,
+        window: sel.analysis.windowHours + ' hours'
+      } : {},
+      liveAgents: sel ? sel.analysis.agentRead.map(a => ({
+        name: a.name, score: String(a.score), pct: a.score + '%',
+        verdict: a.verdict, color: a.color,
+        bg: a.verdict === 'Go' ? '#E6F7F0' : a.verdict === 'Stop' ? '#FCECEE' : '#FEF4E4',
+        line: a.line
+      })) : [],
+      liveCitations: sel ? (sel.citations || []).map(c => ({ title: c.title, uri: c.uri })) : [],
+      hasCitations: !!(sel && sel.citations && sel.citations.length),
+
+      liveContextSummary:  st.liveContext ? st.liveContext.summary : 'Waiting for the first grounded read.',
+      liveSentiment:       st.liveContext ? st.liveContext.consumerSentiment : '—',
+      liveKeywords:        st.liveContext ? (st.liveContext.trendingKeywords || []).map(k => ({ k })) : [],
+      liveKpis:            st.liveContext ? st.liveContext.kpis : [],
 
       roleTabs: this.data.roles.map(r => {
         const on = r.id === st.roleId;
@@ -1635,12 +2404,16 @@ class Component extends DCLogic {
       }),
 
       domainHead: this.domain.name,
-      domainSub: this.domain.metric + ". " + this.domain.trend + ".",
+      domainSub: (st.liveNews && st.liveNews[0]) 
+        ? st.liveNews[0].headline 
+        : (st.newsInsights && st.newsInsights.indiaMarketNews && st.newsInsights.indiaMarketNews[0])
+          ? st.newsInsights.indiaMarketNews[0].headline 
+          : this.domain.metric + ". " + this.domain.trend + ".",
       domainScope: this.domain.brands + " · " + this.domain.moments.filter(id => !st.decisions[id]).length + " waiting on a person",
-      pulseTitle: this.domain.name + " today",
+      pulseTitle: this.domain.name + " (AI Live Intelligence)",
       pulse: [
-        { k: this.domain.metric, v: this.domain.headline, pct: "72%", color: "#1F44D6" },
-        { k: "Moments read in this category", v: "1284", pct: "78%", color: "#6A4CE0" },
+        { k: (st.liveContext ? "AI Strategic Pulse" : this.domain.metric), v: (st.liveContext ? st.liveContext.consumerSentiment : this.domain.headline), pct: "84%", color: "#1F44D6" },
+        { k: "Moments read in this category", v: (st.liveContext && st.liveContext.trendingKeywords ? st.liveContext.trendingKeywords.slice(0, 3).join(", ") : "1284"), pct: "78%", color: "#6A4CE0" },
         { k: "Waiting on a person here", v: String(this.domain.moments.filter(id => !st.decisions[id]).length), pct: "22%", color: "#B8770A" },
         { k: "Rules broken here", v: "0", pct: "2%", color: "#0E9F6E" }
       ],
@@ -1674,7 +2447,9 @@ class Component extends DCLogic {
           onClick: () => this.setState({ tab: t })
         };
       }),
-      tabOverview: st.tab === "overview", tabDebate: st.tab === "debate",
+      tabOverview: st.tab === "overview",
+      tabLive: st.tab === "live",
+      tabDebate: st.tab === "debate",
       tabCreative: st.tab === "creative", tabRisk: st.tab === "risk",
       tabGovernance: st.tab === "governance", tabChannels: st.tab === "channels",
       tabImpact: st.tab === "impact", tabLedger: st.tab === "ledger",
@@ -1711,7 +2486,7 @@ class Component extends DCLogic {
       policyRows: [
         { key: "concept_launch", cls: "New idea going out for the first time", meta: "Undo is a delete, eight seconds", rev: true },
         { key: "localised_variant", cls: "Market version of an idea already approved", meta: "Undo removes that version only", rev: true },
-        { key: "paid_media", cls: "Paid support under fifty thousand dollars", meta: "Undo pauses the line, four minutes", rev: true },
+        { key: "paid_media", cls: "Paid support under fifty thousand rupees (₹50,000)", meta: "Undo pauses the line, four minutes", rev: true },
         { key: "supply_move", cls: "Stock move between districts under two percent", meta: "Undo is a return leg, six days", rev: true },
         { key: "brand_book_change", cls: "Changing the brand book itself", meta: "Cannot be undone, so it stays with people", rev: false }
       ].map(c => {
@@ -1789,5 +2564,208 @@ class Component extends DCLogic {
   }
 }
 </script>
+
+<!-- Command Centre Executive Role Gate Modal -->
+<div id="ccRoleModal" style="display:none;position:fixed;inset:0;background:rgba(7,11,20,0.85);z-index:99999;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);font-family:'Plus Jakarta Sans',sans-serif">
+  <div style="background:#FFFFFF;border:1px solid #DCE3F0;border-radius:14px;max-width:720px;width:100%;box-shadow:0 24px 60px rgba(14,27,51,0.3);overflow:hidden;animation:modalEnter 0.25s ease-out">
+    <div style="padding:22px 24px;border-bottom:1px solid #E3E8F2;background:#F8FAFF;display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;background:#1F44D6;color:#fff;font-weight:800;font-size:12px">N</span>
+          <b style="font-size:17px;color:#0E1B33">Select Executive Role to Enter Command Centre</b>
+        </div>
+        <div style="font-size:12px;color:#5A6884;margin-top:4px">Your role sets your decision threshold, spend limit, and approval authority under HUL Governance.</div>
+      </div>
+      <button onclick="window.closeCcRoleModal()" style="background:none;border:none;color:#8492AC;font-size:20px;cursor:pointer;padding:4px">✕</button>
+    </div>
+    
+    <div style="padding:20px 24px;max-height:68vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <!-- Brand Manager -->
+      <div onclick="window.setCcRole('Brand Manager', 'brand')" class="role-select-box" style="border:1px solid #C7D6FF;background:#F5F8FF;padding:14px;border-radius:10px;cursor:pointer;transition:all .18s ease" style-hover="border-color:#1F44D6;transform:translateY(-1px)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+          <b style="font-size:14px;color:#1F44D6">Brand Manager</b>
+          <span style="font:700 10px/1 'IBM Plex Mono';background:#E0EBFF;color:#1F44D6;padding:3px 7px;border-radius:4px">₹5,00,000</span>
+        </div>
+        <div style="font-size:11.5px;color:#5A6884;line-height:1.4">Fast tactical execution, creator partnerships, and local vernacular adaptions.</div>
+      </div>
+
+      <!-- Brand Director -->
+      <div onclick="window.setCcRole('Brand Director', 'brand')" class="role-select-box" style="border:1px solid #A3E0C8;background:#F0FBF6;padding:14px;border-radius:10px;cursor:pointer;transition:all .18s ease" style-hover="border-color:#0E9F6E;transform:translateY(-1px)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+          <b style="font-size:14px;color:#0E9F6E">Brand Director</b>
+          <span style="font:700 10px/1 'IBM Plex Mono';background:#D1FAE5;color:#065F46;padding:3px 7px;border-radius:4px">₹25,00,000</span>
+        </div>
+        <div style="font-size:11.5px;color:#5A6884;line-height:1.4">National reactive pushes, cross-category deployments, and quick-commerce scaling.</div>
+      </div>
+
+      <!-- Category Head -->
+      <div onclick="window.setCcRole('Category Head', 'leadership')" class="role-select-box" style="border:1px solid #D5C8F8;background:#F8F5FF;padding:14px;border-radius:10px;cursor:pointer;transition:all .18s ease" style-hover="border-color:#6A4CE0;transform:translateY(-1px)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+          <b style="font-size:14px;color:#6A4CE0">Category Head / VP</b>
+          <span style="font:700 10px/1 'IBM Plex Mono';background:#EDE9FE;color:#5B21B6;padding:3px 7px;border-radius:4px">₹1,00,00,000</span>
+        </div>
+        <div style="font-size:11.5px;color:#5A6884;line-height:1.4">Multi-brand capital allocations, market invasion defense, and annual growth targets.</div>
+      </div>
+
+      <!-- Legal Counsel -->
+      <div onclick="window.setCcRole('Legal Counsel', 'legal')" class="role-select-box" style="border:1px solid #F9DCB0;background:#FFFBF5;padding:14px;border-radius:10px;cursor:pointer;transition:all .18s ease" style-hover="border-color:#B8770A;transform:translateY(-1px)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+          <b style="font-size:14px;color:#B8770A">Legal Counsel</b>
+          <span style="font:700 10px/1 'IBM Plex Mono';background:#FEF3C7;color:#92400E;padding:3px 7px;border-radius:4px">Compliance Gate</span>
+        </div>
+        <div style="font-size:11.5px;color:#5A6884;line-height:1.4">ASCI code clearance, DPDP 2023 consent validation, and claim truth compliance.</div>
+      </div>
+
+      <!-- Social Lead -->
+      <div onclick="window.setCcRole('Social Lead', 'media')" class="role-select-box" style="border:1px solid #C7D6FF;background:#F5F8FF;padding:14px;border-radius:10px;cursor:pointer;transition:all .18s ease" style-hover="border-color:#1F44D6;transform:translateY(-1px)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+          <b style="font-size:14px;color:#1F44D6">Social Lead</b>
+          <span style="font:700 10px/1 'IBM Plex Mono';background:#E0EBFF;color:#1F44D6;padding:3px 7px;border-radius:4px">₹50,000</span>
+        </div>
+        <div style="font-size:11.5px;color:#5A6884;line-height:1.4">Sub-30s organic engagement, creator replies, and audio trend amplification.</div>
+      </div>
+
+      <!-- Executive Committee -->
+      <div onclick="window.setCcRole('Executive Committee', 'leadership')" class="role-select-box" style="border:1px solid #E3E8F2;background:#FFFFFF;padding:14px;border-radius:10px;cursor:pointer;transition:all .18s ease" style-hover="border-color:#0E1B33;transform:translateY(-1px)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+          <b style="font-size:14px;color:#0E1B33">Executive Committee / MD</b>
+          <span style="font:700 10px/1 'IBM Plex Mono';background:#F1F5F9;color:#334155;padding:3px 7px;border-radius:4px">Unlimited</span>
+        </div>
+        <div style="font-size:11.5px;color:#5A6884;line-height:1.4">Full enterprise authority across all 5 HUL divisions and reputation crises.</div>
+      </div>
+    </div>
+
+    <div style="padding:14px 24px;background:#F8FAFF;border-top:1px solid #E3E8F2;display:flex;align-items:center;justify-content:space-between">
+      <button onclick="window.setCcRole('Viewing Only', 'leadership')" style="background:none;border:none;color:#5A6884;font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline">
+        Continue as Observer (Read Only)
+      </button>
+      <span style="font-size:11px;color:#8492AC">You can switch personas anytime from the top bar.</span>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive Walkthrough Tour Spotlight Overlay -->
+<div id="ccTourOverlay" style="display:none;position:fixed;inset:0;z-index:999999;background:rgba(5,9,16,0.7);backdrop-filter:blur(3px)">
+  <div id="ccTourCard" style="position:absolute;background:#FFFFFF;border:2px solid #1F44D6;border-radius:12px;box-shadow:0 25px 60px rgba(0,0,0,0.45);max-width:460px;width:92%;padding:22px;color:#0E1B33;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.3s cubic-bezier(0.16, 1, 0.3, 1)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span id="ccTourStepNum" style="background:#1F44D6;color:#fff;font:800 11px/1 'IBM Plex Mono';padding:4px 8px;border-radius:4px">STEP 1 OF 4</span>
+        <b id="ccTourStepTitle" style="font-size:14px;color:#1F44D6">Radar & Auto-Scan</b>
+      </div>
+      <button onclick="window.closeCcTour()" style="background:none;border:none;color:#8492AC;font-size:18px;cursor:pointer">✕</button>
+    </div>
+    <div id="ccTourStepBody" style="font-size:12.5px;line-height:1.55;color:#475569;margin-bottom:18px">
+      Explanation body goes here...
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <button id="ccTourPrevBtn" onclick="window.prevCcTourStep()" style="background:#F1F5F9;border:1px solid #CBD5E1;color:#475569;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer">← Previous</button>
+      <div style="display:flex;align-items:center;gap:6px">
+        <button onclick="window.closeCcTour()" style="background:transparent;border:none;color:#64748B;font-size:11px;cursor:pointer;padding:6px 10px">Skip Tour</button>
+        <button id="ccTourNextBtn" onclick="window.nextCcTourStep()" style="background:#1F44D6;border:none;color:#FFFFFF;padding:6px 16px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer">Next Step →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+window.openCcRoleModal = function() {
+  const modal = document.getElementById('ccRoleModal');
+  if (modal) modal.style.display = 'flex';
+};
+
+window.closeCcRoleModal = function() {
+  const modal = document.getElementById('ccRoleModal');
+  if (modal) modal.style.display = 'none';
+  sessionStorage.setItem('next_cc_role_picked', 'true');
+};
+
+window.setCcRole = function(roleName, internalRoleId) {
+  localStorage.setItem('next_operator_role', roleName);
+  sessionStorage.setItem('next_cc_role_picked', 'true');
+  window.closeCcRoleModal();
+
+  if (window.ccInstance) {
+    window.ccInstance.pickRole(internalRoleId || 'brand');
+  }
+
+  // Update status bar
+  if (window.nextUpdateStatusBar) {
+    window.nextUpdateStatusBar();
+  }
+};
+
+window.showRoleGateModal = window.openCcRoleModal;
+
+// Interactive Walkthrough Tour
+let ccTourCurrentStep = 0;
+const ccTourSteps = [
+  {
+    title: "⚡ Real-Time Radar & 10-Minute Auto Scan",
+    body: "NEXT automatically monitors 6 surveillance lanes (National News, Instagram Reels, Google Search, Quick-Commerce Blinkit dark stores, Vernacular wires, Weather). The steady countdown box shows when the next multi-agent scan will run.",
+    pos: { top: '80px', left: '260px' }
+  },
+  {
+    title: "📂 FMCG Category Radar & Live Feeds",
+    body: "Browse brand opportunities across Personal Care (Dove, Rexona, Lifebuoy), Beauty (Pond's, Sunsilk), Home Care (Surf Excel, Rin), and Supply Chain. Each category aggregates real-time signals with instant opportunity scores.",
+    pos: { top: '160px', left: '300px' }
+  },
+  {
+    title: "🤖 7 Specialist Models & Brand Twin",
+    body: "Click 'Run the loop' to watch the 7 AI specialist models deliberate in parallel (Culture, Brand Voice, Legal/ASCI, Commercial ROI, Creative DAM, PR, and Devil's Advocate). Dissent is welcomed so no blind spots are missed.",
+    pos: { top: '160px', right: '40px' }
+  },
+  {
+    title: "🔒 Governance Tiers & 1-Click Execution",
+    body: "Approvals enforce HUL's Decision Rights Matrix based on your role. Approved actions dispatch simulated digital receipts to Meta Ads and Blinkit rails with instant SHA-256 tamper-proof ledger recording.",
+    pos: { top: '320px', right: '40px' }
+  }
+];
+
+window.startCcWalkthroughTour = function() {
+  ccTourCurrentStep = 0;
+  document.getElementById('ccTourOverlay').style.display = 'block';
+  window.renderCcTourStep();
+};
+
+window.closeCcTour = function() {
+  document.getElementById('ccTourOverlay').style.display = 'none';
+};
+
+window.renderCcTourStep = function() {
+  const step = ccTourSteps[ccTourCurrentStep];
+  const card = document.getElementById('ccTourCard');
+  document.getElementById('ccTourStepNum').innerText = `STEP ${ccTourCurrentStep + 1} OF ${ccTourSteps.length}`;
+  document.getElementById('ccTourStepTitle').innerText = step.title;
+  document.getElementById('ccTourStepBody').innerText = step.body;
+  
+  document.getElementById('ccTourPrevBtn').style.display = ccTourCurrentStep === 0 ? 'none' : 'block';
+  document.getElementById('ccTourNextBtn').innerText = ccTourCurrentStep === ccTourSteps.length - 1 ? 'Finish Tour ✓' : 'Next Step →';
+
+  // Reposition card
+  card.style.top = step.pos.top || 'auto';
+  card.style.left = step.pos.left || 'auto';
+  card.style.right = step.pos.right || 'auto';
+  card.style.bottom = step.pos.bottom || 'auto';
+};
+
+window.nextCcTourStep = function() {
+  if (ccTourCurrentStep < ccTourSteps.length - 1) {
+    ccTourCurrentStep++;
+    window.renderCcTourStep();
+  } else {
+    window.closeCcTour();
+  }
+};
+
+window.prevCcTourStep = function() {
+  if (ccTourCurrentStep > 0) {
+    ccTourCurrentStep--;
+    window.renderCcTourStep();
+  }
+};
+</script>
+<script src="/shared/mindmap.js"></script>
+<script src="/shared/statusBar.js"></script>
+<script src="/shared/aiDrawer.js"></script>
 </body>
 </html>
